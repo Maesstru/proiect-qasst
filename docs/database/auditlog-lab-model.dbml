@@ -1,0 +1,48 @@
+﻿// AuditLog Lab conceptual in-memory model.
+// This DBML is a diagram source only: it does not define a database, persistence,
+// migration, or retention policy. Each request/event object exists only in memory.
+
+Enum operation_outcome {
+  SUCCESS
+  DENIED
+}
+
+Enum audit_event_type {
+  SIGN_IN
+  PROFILE_UPDATE
+}
+
+Table AccountFixture {
+  account_id varchar [pk, note: 'Fictional in-memory account identifier.']
+  username varchar [not null, unique, note: 'Synthetic username used by the sign-in simulation.']
+  fixture_password varchar [not null, note: 'Synthetic test credential; never included in an audit event.']
+}
+
+Table PreferenceState {
+  account_id varchar [pk, ref: > AccountFixture.account_id]
+  preference_key varchar [not null, note: 'Harmless preference name.']
+  preference_value varchar [not null, note: 'In-memory value changed by profile update.']
+}
+
+Table SignInInput {
+  request_id varchar [pk, note: 'Request correlation ID for this operation.']
+  username varchar [not null, ref: > AccountFixture.username]
+  submitted_password varchar [not null, note: 'Synthetic input; never included in an audit event.']
+}
+
+Table ProfileUpdateInput {
+  request_id varchar [pk, note: 'Request correlation ID for this operation.']
+  account_id varchar [not null, ref: > AccountFixture.account_id]
+  preference_key varchar [not null]
+  preference_value varchar [not null]
+  synthetic_session_token varchar [not null, note: 'Fake logging-contract input only; not authentication or authorization. Never included in an audit event.']
+}
+
+Table AuditEvent {
+  request_id varchar [pk, note: 'Matches the originating request ID; one event per completed operation.']
+  event_type audit_event_type [not null]
+  outcome operation_outcome [not null]
+}
+
+// AuditEvent deliberately has no relationship to raw request fields. Its rendered
+// boundary allowlist is exactly event_type, outcome, and request_id.
