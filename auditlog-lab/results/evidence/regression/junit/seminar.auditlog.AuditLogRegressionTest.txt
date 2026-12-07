@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: seminar.auditlog.AuditLogRegressionTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.084 s <<< FAILURE! -- in seminar.auditlog.AuditLogRegressionTest
+seminar.auditlog.AuditLogRegressionTest.SR_05_profile_update_output_excludes_session_token -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: SR-05 session token marker present ==> expected: <false> but was: <true>
+	at seminar.auditlog.AuditLogRegressionTest.SR_05_profile_update_output_excludes_session_token(AuditLogRegressionTest.java:46)
+
+seminar.auditlog.AuditLogRegressionTest.SR_04_successful_and_denied_sign_in_output_excludes_passwords -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: SR-04 denied password marker present ==> expected: <false> but was: <true>
+	at seminar.auditlog.AuditLogRegressionTest.SR_04_successful_and_denied_sign_in_output_excludes_passwords(AuditLogRegressionTest.java:38)
+

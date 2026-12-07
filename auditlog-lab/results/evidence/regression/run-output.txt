@@ -1,0 +1,66 @@
+Command: cmd.exe /c mvnw.cmd -B -DtrimStackTrace=true -Daudit.experiment.state=regression test
+Exit code: 1
+
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< seminar.auditlog:auditlog-lab >--------------------
+[INFO] Building auditlog-lab 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ auditlog-lab ---
+[INFO] skip non existing resourceDirectory C:\Users\birsa\source\repos\proiect-qasst\auditlog-lab\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ auditlog-lab ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ auditlog-lab ---
+[INFO] skip non existing resourceDirectory C:\Users\birsa\source\repos\proiect-qasst\auditlog-lab\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ auditlog-lab ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.5:test (default-test) @ auditlog-lab ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [audit.experiment.state] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running seminar.auditlog.AuditLogRegressionTest
+SANITIZED_EXCERPT eventType=SIGN_IN outcome=DENIED requestId=REQ-SIGNIN-004B password=[DUMMY PASSWORD REDACTED] token=[DUMMY TOKEN REDACTED]
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.084 s <<< FAILURE! -- in seminar.auditlog.AuditLogRegressionTest
+[ERROR] seminar.auditlog.AuditLogRegressionTest.SR_05_profile_update_output_excludes_session_token -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: SR-05 session token marker present ==> expected: <false> but was: <true>
+	at seminar.auditlog.AuditLogRegressionTest.SR_05_profile_update_output_excludes_session_token(AuditLogRegressionTest.java:46)
+
+[ERROR] seminar.auditlog.AuditLogRegressionTest.SR_04_successful_and_denied_sign_in_output_excludes_passwords -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: SR-04 denied password marker present ==> expected: <false> but was: <true>
+	at seminar.auditlog.AuditLogRegressionTest.SR_04_successful_and_denied_sign_in_output_excludes_passwords(AuditLogRegressionTest.java:38)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AuditLogRegressionTest.SR_04_successful_and_denied_sign_in_output_excludes_passwords:38 SR-04 denied password marker present ==> expected: <false> but was: <true>
+[ERROR]   AuditLogRegressionTest.SR_05_profile_update_output_excludes_session_token:46 SR-05 session token marker present ==> expected: <false> but was: <true>
+[INFO] 
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.941 s
+[INFO] Finished at: 2026-12-07T16:38:53+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project auditlog-lab: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\birsa\source\repos\proiect-qasst\auditlog-lab\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

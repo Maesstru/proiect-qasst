@@ -1,0 +1,2 @@
+Curated excerpt captured from the archived JUnit report; sensitive-looking values are replaced.
+eventType=SIGN_IN outcome=DENIED requestId=REQ-SIGNIN-004B
